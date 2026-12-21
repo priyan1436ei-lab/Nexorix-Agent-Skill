@@ -57,3 +57,6 @@ Create fixtures for file organization, local document retrieval, coding tasks, o
 
 ### Deliverables
 Provide reproducible setup, architecture, dependency lockfiles, tests, troubleshooting, capability matrix and a rollback procedure. Keep the skill package distinct from the assistant runtime. For each task, inspect existing files and preserve user changes.
+
+## V3 master skill protocol
+For substantial assistant development tasks, consult [the engineering playbook](references/engineering-playbook.md). Select only relevant tracks. Start with a capability gap analysis, research evidence and acceptance criteria; implement in small verified increments. Compare alternatives before architectural commitments. Maintain an evidence-backed capability matrix and benchmark against a reproducible baseline. The objective is high-quality agent engineering, not maximum instruction length or unsupported claims of superiority.
