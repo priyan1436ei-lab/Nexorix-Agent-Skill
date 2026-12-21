@@ -60,3 +60,16 @@ Provide reproducible setup, architecture, dependency lockfiles, tests, troublesh
 
 ## V3 master skill protocol
 For substantial assistant development tasks, consult [the engineering playbook](references/engineering-playbook.md). Select only relevant tracks. Start with a capability gap analysis, research evidence and acceptance criteria; implement in small verified increments. Compare alternatives before architectural commitments. Maintain an evidence-backed capability matrix and benchmark against a reproducible baseline. The objective is high-quality agent engineering, not maximum instruction length or unsupported claims of superiority.
+
+
+## Specialist routing
+For each task, identify deliverables and risks, select only relevant specialists from the following registry, and load their SKILL.md from the repository's `skills/<name>/SKILL.md` (or the installed sibling skill directory). If unavailable, report the missing module and continue only within verified capabilities. Combine requirements without overriding safety or user constraints. Record selected modules and why, then run acceptance and regression checks.
+
+- **Debug and quality:** systematic-debugging, test-driven-development, architecture-review, agent-evaluation, performance-engineering
+- **AI and knowledge:** local-llm-engineering, model-selection, local-rag, document-intelligence, multimodal-engineering, memory-engineering, voice-engineering
+- **Automation:** desktop-automation, browser-automation, workflow-orchestration, planning-and-recovery, agent-tool-design
+- **Security:** agent-security, dependency-audit, human-approval-design
+- **Application:** api-engineering, database-engineering, ui-engineering, accessibility, configuration-management, network-resilience, observability
+- **Delivery:** release-engineering, offline-packaging, skill-authoring
+
+For debugging use `references/development-workflow.md`; for skill improvement use `references/skill-optimization.md`. Do not claim comparative superiority without actual matched trials.
