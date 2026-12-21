@@ -2,6 +2,7 @@
 import argparse
 import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -20,12 +21,14 @@ def safe_path(root, relative):
     return path
 
 def remember(db, key, value):
-    with sqlite3.connect(db) as conn:
+    # The SQLite transaction context commits or rolls back, but does not close.
+    with closing(sqlite3.connect(db)) as conn, conn:
         conn.execute("CREATE TABLE IF NOT EXISTS memory (key TEXT PRIMARY KEY, value TEXT)")
         conn.execute("INSERT OR REPLACE INTO memory VALUES (?, ?)", (key,value))
 
 def recall(db, key):
-    with sqlite3.connect(db) as conn:
+    # The SQLite transaction context commits or rolls back, but does not close.
+    with closing(sqlite3.connect(db)) as conn, conn:
         conn.execute("CREATE TABLE IF NOT EXISTS memory (key TEXT PRIMARY KEY, value TEXT)")
         row = conn.execute("SELECT value FROM memory WHERE key=?", (key,)).fetchone()
         return row[0] if row else None
