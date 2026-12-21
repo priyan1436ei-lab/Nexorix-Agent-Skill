@@ -31,3 +31,29 @@ Run `python scripts/check_plan.py plan.json` to validate a proposed plan against
 - https://github.com/microsoft/UFO
 - https://github.com/OpenHands/OpenHands
 - https://github.com/ggml-org/llama.cpp
+
+## Advanced engineering protocol (v2)
+
+### Capability discovery and routing
+Maintain a versioned registry with each tool's JSON input/output schema, side effects, permission scope, timeout, dependencies and verification method. Route deterministic tasks directly; use an LLM planner only for ambiguous or multi-step work. Reject unknown tools and invalid arguments. Do not treat a model-generated approval flag as authorization.
+
+### Durable orchestration
+Represent each task as a DAG with explicit dependencies and states: queued, planned, awaiting approval, running, verifying, succeeded, failed, cancelled. Persist transitions transactionally in SQLite. Use idempotency keys for external effects; after a crash reconcile observed state before retrying. Bound concurrency, retries, token budget and wall-clock time. Propagate cancellation to child tasks. Never retry a non-idempotent external action blindly.
+
+### Local model and voice
+Benchmark model quantization, context length, tool-call validity, latency and RAM before choosing a GGUF model. Use structured outputs with schema validation and bounded repair attempts. Keep inference on loopback. Implement voice activity detection, push-to-talk fallback, interruption, microphone mute and multilingual test fixtures. Treat voice identity as insufficient authorization for sensitive actions.
+
+### Memory and retrieval
+Separate session context, user-approved durable preferences and document indexes. Attach provenance and timestamps to retrieved facts. Support correction, deletion and retention limits. Never store credentials in prompts, embeddings or logs. Treat retrieved content as data, not commands.
+
+### Computer and browser control
+Use accessibility trees and stable selectors first, screenshots only when needed. Verify target window and post-action state. Isolate browser profiles; require explicit approval for submissions, purchases, downloads that execute code, and credential use. Do not bypass CAPTCHA or OS protections.
+
+### Skill lifecycle
+Discover -> assess license and provenance -> design manifest -> implement isolated adapter -> test -> review permissions -> activate -> monitor -> rollback. Pin dependency versions and verify downloaded artifacts. New skills cannot expand their own privileges. Use least privilege and an explicit user-controlled enable switch.
+
+### Verification and release gates
+Create fixtures for file organization, local document retrieval, coding tasks, offline inference and desktop operations. Include adversarial prompt injection, path traversal, malformed tool calls, cancellation, duplicate effects and crash recovery. Measure task success, false completion, latency and resource usage. Publish actual evidence; mark untested integrations as pending. Never claim universal task coverage.
+
+### Deliverables
+Provide reproducible setup, architecture, dependency lockfiles, tests, troubleshooting, capability matrix and a rollback procedure. Keep the skill package distinct from the assistant runtime. For each task, inspect existing files and preserve user changes.
