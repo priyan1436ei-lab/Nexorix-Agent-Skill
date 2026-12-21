@@ -1,10 +1,8 @@
-<p align="center"><img src="assets/nexorix-banner.svg" alt="Nexorix animated engineering banner" width="900"></p>
 
 <p align="center"><img src="https://img.shields.io/badge/Status-Development%20Preview-orange" alt="Development preview"> <img src="https://img.shields.io/badge/Specialists-30-blue" alt="30 specialist skills"> <img src="https://img.shields.io/badge/Focus-Local%20AI-teal" alt="Local AI"></p>
 
 ## How Nexorix works
 
-![Animated engineering workflow](assets/engineering-flow.svg)
 
 The master skill interprets the requested deliverable, selects relevant specialist instructions, guides implementation, and requires evidence before declaring completion. It is an engineering instruction framework, not a standalone AI runtime.
 
@@ -72,4 +70,4 @@ See [SKILL.md](nexorix-agent-skill/SKILL.md). Research references include Agent 
 
 ## Release information
 
-See [preview release notes](RELEASE_NOTES.md). Animated SVG playback depends on the Markdown viewer; static labels remain readable.
+See [preview release notes](RELEASE_NOTES.md). 
